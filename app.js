@@ -54,6 +54,7 @@
     qvPrice: document.getElementById("qvPrice"),
     qvComparePrice: document.getElementById("qvComparePrice"),
     qvDiscountBadge: document.getElementById("qvDiscountBadge"),
+    qvDesc: document.getElementById("qvDesc"),
     qvSpecs: document.getElementById("qvSpecs"),
     qvAddBtn: document.getElementById("qvAddBtn"),
     qvWaBtn: document.getElementById("qvWaBtn"),
@@ -162,7 +163,8 @@
       return (
         p.name.toLowerCase().includes(q) ||
         p.brand.toLowerCase().includes(q) ||
-        p.category.toLowerCase().includes(q)
+        p.category.toLowerCase().includes(q) ||
+        (p.description && p.description.toLowerCase().includes(q))
       );
     });
 
@@ -222,6 +224,7 @@
             <div class="card-body">
               <div class="card-meta">${escapeHtml(p.brand)}${p.volume ? " &middot; " + escapeHtml(p.volume) : ""}</div>
               <h2 class="card-title" data-qv-id="${p.id}" title="${escapeHtml(p.name)}">${escapeHtml(p.name)}</h2>
+              <p class="card-desc" data-qv-id="${p.id}">${escapeHtml(p.description || "")}</p>
               <div class="card-cod-line">ক্যাশ অন ডেলিভারি &middot; ২&ndash;৩ দিন (স্টক) / ৪&ndash;৫ দিন</div>
               <div class="card-footer">
                 <div class="price-block">
@@ -343,6 +346,9 @@
     if (els.qvDiscountBadge) {
       const saved = Math.max(0, p.comparePrice - p.price);
       els.qvDiscountBadge.textContent = `${p.discountPercent}% OFF · Save ${formatBDT(saved)}`;
+    }
+    if (els.qvDesc) {
+      els.qvDesc.textContent = p.description || "";
     }
     els.qvWaBtn.href = buildSingleProductWaUrl(p);
 

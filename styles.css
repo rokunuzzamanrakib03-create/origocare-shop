@@ -801,6 +801,19 @@ a {
   color: var(--primary);
 }
 
+.card-desc {
+  margin: 0 0 9px;
+  font-size: 0.79rem;
+  line-height: 1.48;
+  color: var(--ink-muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 2.34em;
+  cursor: pointer;
+}
+
 .card-cod-line {
   font-size: 0.72rem;
   color: var(--primary);
@@ -1252,6 +1265,17 @@ a {
   font-size: 0.82rem;
   font-weight: 600;
   color: var(--primary);
+}
+
+.qv-desc {
+  margin: 0 0 14px;
+  font-size: 0.9rem;
+  line-height: 1.56;
+  color: var(--ink-muted);
+  background: #f8f9fc;
+  border-left: 3px solid var(--accent);
+  padding: 9px 12px;
+  border-radius: 0 8px 8px 0;
 }
 
 .qv-specs {
