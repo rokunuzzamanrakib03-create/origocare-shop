@@ -29,6 +29,16 @@
     emptyResetBtn: document.getElementById("emptyResetBtn"),
     heroTotalCount: document.getElementById("heroTotalCount"),
     headerCartCount: document.getElementById("headerCartCount"),
+    menuOpenBtn: document.getElementById("menuOpenBtn"),
+    menuCloseBtn: document.getElementById("menuCloseBtn"),
+    menuOverlay: document.getElementById("menuOverlay"),
+    sideMenuDrawer: document.getElementById("sideMenuDrawer"),
+    drawerHomeBtn: document.getElementById("drawerHomeBtn"),
+    drawerCartBtn: document.getElementById("drawerCartBtn"),
+    drawerCartCount: document.getElementById("drawerCartCount"),
+    drawerCategories: document.getElementById("drawerCategories"),
+    brandHomeLink: document.getElementById("brandHomeLink"),
+    navHomeLink: document.getElementById("navHomeLink"),
     cartOpenBtn: document.getElementById("cartOpenBtn"),
     cartCloseBtn: document.getElementById("cartCloseBtn"),
     cartOverlay: document.getElementById("cartOverlay"),
@@ -149,6 +159,16 @@
           (cat) =>
             `<li><button type="button" data-footer-cat="${escapeHtml(cat)}">${escapeHtml(cat)} (${counts.get(cat)})</button></li>`
         )
+        .join("");
+    }
+
+    if (els.drawerCategories) {
+      els.drawerCategories.innerHTML = categories
+        .map((cat) => {
+          const active = state.category === cat ? " active" : "";
+          const label = cat === "All" ? "সব প্রোডাক্ট (All)" : cat;
+          return `<button type="button" class="drawer-cat-btn${active}" data-drawer-cat="${escapeHtml(cat)}"><span>${escapeHtml(label)}</span><span class="drawer-cat-count">${counts.get(cat)}</span></button>`;
+        })
         .join("");
     }
   }
@@ -277,6 +297,9 @@
     const delivery = getDeliveryCharge(subtotal);
 
     els.headerCartCount.textContent = String(totalItems);
+    if (els.drawerCartCount) {
+      els.drawerCartCount.textContent = String(totalItems);
+    }
 
     if (entries.length === 0) {
       els.cartItems.innerHTML = "";
@@ -374,12 +397,31 @@
   function closeQuickView() {
     els.quickViewModal.hidden = true;
     state.quickViewId = null;
-    if (els.cartDrawer.hidden) {
+    if (els.cartDrawer.hidden && (!els.sideMenuDrawer || els.sideMenuDrawer.hidden)) {
+      document.body.style.overflow = "";
+    }
+  }
+
+  function openMenu() {
+    if (!els.sideMenuDrawer) return;
+    els.menuOverlay.hidden = false;
+    els.sideMenuDrawer.hidden = false;
+    if (els.menuOpenBtn) els.menuOpenBtn.setAttribute("aria-expanded", "true");
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeMenu() {
+    if (!els.sideMenuDrawer) return;
+    els.menuOverlay.hidden = true;
+    els.sideMenuDrawer.hidden = true;
+    if (els.menuOpenBtn) els.menuOpenBtn.setAttribute("aria-expanded", "false");
+    if (els.quickViewModal.hidden && els.cartDrawer.hidden) {
       document.body.style.overflow = "";
     }
   }
 
   function openCart() {
+    closeMenu();
     els.cartOverlay.hidden = false;
     els.cartDrawer.hidden = false;
     document.body.style.overflow = "hidden";
@@ -388,7 +430,7 @@
   function closeCart() {
     els.cartOverlay.hidden = true;
     els.cartDrawer.hidden = true;
-    if (els.quickViewModal.hidden) {
+    if (els.quickViewModal.hidden && (!els.sideMenuDrawer || els.sideMenuDrawer.hidden)) {
       document.body.style.overflow = "";
     }
   }
@@ -510,6 +552,51 @@
   els.cartCloseBtn.addEventListener("click", closeCart);
   els.cartOverlay.addEventListener("click", closeCart);
 
+  if (els.menuOpenBtn) {
+    els.menuOpenBtn.addEventListener("click", openMenu);
+  }
+  if (els.menuCloseBtn) {
+    els.menuCloseBtn.addEventListener("click", closeMenu);
+  }
+  if (els.menuOverlay) {
+    els.menuOverlay.addEventListener("click", closeMenu);
+  }
+  if (els.drawerHomeBtn) {
+    els.drawerHomeBtn.addEventListener("click", () => {
+      resetAllFilters();
+      closeMenu();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
+  if (els.brandHomeLink) {
+    els.brandHomeLink.addEventListener("click", () => {
+      resetAllFilters();
+    });
+  }
+  if (els.navHomeLink) {
+    els.navHomeLink.addEventListener("click", () => {
+      resetAllFilters();
+    });
+  }
+  if (els.drawerCartBtn) {
+    els.drawerCartBtn.addEventListener("click", openCart);
+  }
+  if (els.drawerCategories) {
+    els.drawerCategories.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-drawer-cat]");
+      if (!btn) return;
+      state.category = btn.dataset.drawerCat;
+      renderCategoryChips();
+      renderProducts();
+      closeMenu();
+      const catalogEl = document.getElementById("catalog");
+      if (catalogEl) catalogEl.scrollIntoView({ behavior: "smooth" });
+    });
+  }
+  document.querySelectorAll("[data-drawer-link]").forEach((link) => {
+    link.addEventListener("click", closeMenu);
+  });
+
   els.checkoutBtn.addEventListener("click", () => {
     const entries = getCartEntries();
     if (entries.length === 0) return;
@@ -557,6 +644,7 @@
     if (e.key === "Escape") {
       if (!els.quickViewModal.hidden) closeQuickView();
       if (!els.cartDrawer.hidden) closeCart();
+      if (els.sideMenuDrawer && !els.sideMenuDrawer.hidden) closeMenu();
     }
   });
 
