@@ -78,6 +78,13 @@
           <svg viewBox="0 0 24 24" fill="currentColor" width="17" height="17" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.08c-.24.68-1.42 1.3-1.95 1.38-.5.08-1.14.11-1.84-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.37-.14-.2-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.27-.29.58-.36.78-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.83 2.02.9 2.17.07.15.12.32.02.52-.1.2-.15.32-.29.49-.15.17-.3.38-.43.51-.14.14-.29.3-.13.59.17.29.75 1.24 1.61 2 1.1.98 2.03 1.29 2.32 1.43.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.15.27.1 1.7.8 1.99.95.29.14.48.22.55.34.08.12.08.7-.16 1.38z"/></svg>
           <span class="wa-num-label">01612503009</span>
         </a>
+        <button type="button" id="accountOpenBtn" class="account-btn" aria-label="লগইন বা নিজের অ্যাকাউন্ট">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+          <span id="headerAccountLabel">লগইন</span>
+        </button>
         <button type="button" id="cartOpenBtn" class="cart-btn" aria-label="Open shopping cart">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path>
@@ -356,6 +363,14 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
           <span>হোম (Home) &mdash; সব ৬৪টি প্রোডাক্ট</span>
         </button>
+        <button type="button" id="drawerAccountBtn" class="side-menu-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span id="drawerAccountText">লগইন / অ্যাকাউন্ট (নিজের ID)</span>
+        </button>
+        <button type="button" id="drawerOrdersBtn" class="side-menu-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/></svg>
+          <span>অর্ডার হিস্ট্রি (Order History)</span>
+        </button>
         <button type="button" id="drawerCartBtn" class="side-menu-item">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
           <span>আপনার কার্ট (<strong id="drawerCartCount">0</strong>)</span>
@@ -419,8 +434,167 @@
           <dl class="qv-specs" id="qvSpecs"></dl>
           <div class="qv-actions">
             <button type="button" id="qvAddBtn" class="btn-primary btn-lg">Add to Cart</button>
+            <button type="button" id="qvWishBtn" class="btn-outline btn-lg">&#9825; Save</button>
             <a id="qvWaBtn" href="https://wa.me/8801612503009" target="_blank" rel="noopener noreferrer" class="btn-wa btn-lg">Order on WhatsApp</a>
           </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Customer Login & Account Dashboard Modal -->
+  <div id="accountModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="accountModalTitle" hidden>
+    <div class="modal-card account-modal-card">
+      <button type="button" id="accountCloseBtn" class="modal-close" aria-label="অ্যাকাউন্ট বন্ধ করুন">&times;</button>
+
+      <!-- Auth View (Login / Register) -->
+      <div id="authView" class="auth-view">
+        <div class="auth-header">
+          <span class="section-kicker">ORIGO CARE MEMBER ID</span>
+          <h2 id="accountModalTitle">আপনার OrigoCare অ্যাকাউন্ট</h2>
+          <p>লগইন বা নতুন অ্যাকাউন্ট খুলে নিজের ইউনিক <strong>Customer ID</strong>, অর্ডার হিস্ট্রি, সেভ করা ঠিকানা ও পছন্দের তালিকা দেখুন।</p>
+        </div>
+
+        <div class="auth-tabs" role="tablist">
+          <button type="button" id="authTabLogin" class="auth-tab active" role="tab" aria-selected="true">লগইন (Login)</button>
+          <button type="button" id="authTabRegister" class="auth-tab" role="tab" aria-selected="false">নতুন অ্যাকাউন্ট (Sign Up)</button>
+        </div>
+
+        <!-- Login Form -->
+        <form id="loginForm" class="auth-form">
+          <label class="field-label">
+            <span>মোবাইল নম্বর অথবা আপনার Customer ID</span>
+            <input type="text" id="loginIdentifier" class="cod-input" placeholder="যেমন: 017XXXXXXXX বা OC-1001" required />
+          </label>
+          <label class="field-label">
+            <span>পাসওয়ার্ড (Password)</span>
+            <input type="password" id="loginPassword" class="cod-input" placeholder="আপনার পাসওয়ার্ড লিখুন" required />
+          </label>
+          <p id="authError" class="auth-error" hidden></p>
+          <button type="submit" class="btn-primary btn-lg btn-block">লগইন করুন</button>
+          <p class="auth-switch-hint">নতুন ক্রেতা? <button type="button" id="switchToRegisterBtn" class="link-btn">এখানে ক্লিক করে নিজের ID তৈরি করুন</button></p>
+        </form>
+
+        <!-- Register Form -->
+        <form id="registerForm" class="auth-form" hidden>
+          <div class="auth-grid-2">
+            <label class="field-label">
+              <span>আপনার পুরো নাম *</span>
+              <input type="text" id="regName" class="cod-input" placeholder="যেমন: রকিবুল ইসলাম" required />
+            </label>
+            <label class="field-label">
+              <span>মোবাইল নম্বর *</span>
+              <input type="tel" id="regPhone" class="cod-input" placeholder="01XXXXXXXXX" required />
+            </label>
+          </div>
+          <div class="auth-grid-2">
+            <label class="field-label">
+              <span>ডেলিভারি এলাকা *</span>
+              <select id="regZone" class="cod-input">
+                <option value="dhaka">ঢাকার ভেতরে (&#2547;120)</option>
+                <option value="outside">ঢাকার বাইরে (&#2547;150)</option>
+              </select>
+            </label>
+            <label class="field-label">
+              <span>পাসওয়ার্ড সেট করুন *</span>
+              <input type="password" id="regPassword" class="cod-input" placeholder="কমপক্ষে ৪ অক্ষর" minlength="4" required />
+            </label>
+          </div>
+          <label class="field-label">
+            <span>পূর্ণ ঠিকানা (বাসা/রোড, এলাকা, জেলা) *</span>
+            <input type="text" id="regAddress" class="cod-input" placeholder="যেমন: বাড়ি ১২, রোড ৪, ধানমন্ডি, ঢাকা" required />
+          </label>
+          <p id="regError" class="auth-error" hidden></p>
+          <button type="submit" class="btn-primary btn-lg btn-block">অ্যাকাউন্ট তৈরি করুন ও নিজের ID পান</button>
+        </form>
+      </div>
+
+      <!-- Logged-In Dashboard View -->
+      <div id="dashboardView" class="dashboard-view" hidden>
+        <div class="dash-profile-banner">
+          <div class="dash-avatar" id="dashAvatar">OC</div>
+          <div class="dash-identity">
+            <h2 id="dashUserName">Customer Name</h2>
+            <div class="dash-id-row">
+              <span class="customer-id-badge">ID: <strong id="dashCustomerId">OC-1001</strong></span>
+              <button type="button" id="copyCustomerIdBtn" class="copy-id-btn">Copy ID</button>
+              <span class="dash-phone" id="dashUserPhone">01XXXXXXXXX</span>
+            </div>
+          </div>
+          <button type="button" id="logoutBtn" class="logout-btn">লগআউট</button>
+        </div>
+
+        <div class="dash-stats-row">
+          <div class="dash-stat">
+            <strong id="dashTotalOrders">0</strong>
+            <span>মোট অর্ডার</span>
+          </div>
+          <div class="dash-stat">
+            <strong id="dashTotalSpent">&#2547;0</strong>
+            <span>মোট কেনাকাটা</span>
+          </div>
+          <div class="dash-stat">
+            <strong id="dashWishCount">0</strong>
+            <span>পছন্দের পণ্য</span>
+          </div>
+        </div>
+
+        <div class="dash-tabs" role="tablist">
+          <button type="button" class="dash-tab active" data-dash-tab="orders">অর্ডার হিস্ট্রি</button>
+          <button type="button" class="dash-tab" data-dash-tab="wishlist">পছন্দের তালিকা</button>
+          <button type="button" class="dash-tab" data-dash-tab="profile">প্রোফাইল ও ঠিকানা</button>
+        </div>
+
+        <!-- Tab 1: Order History -->
+        <div id="dashPanelOrders" class="dash-panel">
+          <div id="orderHistoryList" class="order-history-list"></div>
+          <div id="orderHistoryEmpty" class="dash-empty" hidden>
+            <p>এখনো কোনো অর্ডার করা হয়নি।</p>
+            <span>কার্ট থেকে ক্যাশ অন ডেলিভারি বা WhatsApp অর্ডার করলে আপনার সব অর্ডার এখানে সংরক্ষিত থাকবে।</span>
+          </div>
+        </div>
+
+        <!-- Tab 2: Wishlist -->
+        <div id="dashPanelWishlist" class="dash-panel" hidden>
+          <div id="wishlistGrid" class="wishlist-grid"></div>
+          <div id="wishlistEmpty" class="dash-empty" hidden>
+            <p>পছন্দের তালিকায় কোনো প্রোডাক্ট নেই।</p>
+            <span>যেকোনো প্রোডাক্টের &hearts; বাটনে ক্লিক করে এখানে সেভ করে রাখতে পারেন।</span>
+          </div>
+        </div>
+
+        <!-- Tab 3: Profile & Saved Address -->
+        <div id="dashPanelProfile" class="dash-panel" hidden>
+          <form id="profileForm" class="auth-form">
+            <div class="auth-grid-2">
+              <label class="field-label">
+                <span>আপনার নাম</span>
+                <input type="text" id="profName" class="cod-input" required />
+              </label>
+              <label class="field-label">
+                <span>মোবাইল নম্বর</span>
+                <input type="tel" id="profPhone" class="cod-input" required />
+              </label>
+            </div>
+            <div class="auth-grid-2">
+              <label class="field-label">
+                <span>ডিফল্ট ডেলিভারি এলাকা</span>
+                <select id="profZone" class="cod-input">
+                  <option value="dhaka">ঢাকার ভেতরে (&#2547;120)</option>
+                  <option value="outside">ঢাকার বাইরে (&#2547;150)</option>
+                </select>
+              </label>
+              <label class="field-label">
+                <span>আপনার Customer ID</span>
+                <input type="text" id="profIdReadonly" class="cod-input" readonly />
+              </label>
+            </div>
+            <label class="field-label">
+              <span>ডেলিভারি ঠিকানা</span>
+              <input type="text" id="profAddress" class="cod-input" required />
+            </label>
+            <button type="submit" class="btn-primary">প্রোফাইল আপডেট করুন</button>
+          </form>
         </div>
       </div>
     </div>

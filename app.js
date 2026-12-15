@@ -3,6 +3,14 @@
 
   const WHATSAPP_NUMBER = "8801612503009";
   const WHATSAPP_DISPLAY = "01612503009";
+  const STORAGE_KEYS = {
+    CART: "origocare_cart_v1",
+    USERS: "origocare_users_v1",
+    SESSION: "origocare_session_v1",
+    ORDERS: "origocare_orders_v1",
+    WISHLIST: "origocare_wishlist_v1",
+  };
+
   const PRODUCTS = Array.isArray(window.ORIGOCARE_PRODUCTS)
     ? window.ORIGOCARE_PRODUCTS
     : [];
@@ -12,8 +20,9 @@
     search: "",
     sort: "featured",
     deliveryZone: "dhaka",
-    cart: loadCart(),
+    cart: loadJson(STORAGE_KEYS.CART, {}),
     quickViewId: null,
+    activeDashTab: "orders",
   };
 
   const els = {
@@ -29,11 +38,16 @@
     emptyResetBtn: document.getElementById("emptyResetBtn"),
     heroTotalCount: document.getElementById("heroTotalCount"),
     headerCartCount: document.getElementById("headerCartCount"),
+    accountOpenBtn: document.getElementById("accountOpenBtn"),
+    headerAccountLabel: document.getElementById("headerAccountLabel"),
     menuOpenBtn: document.getElementById("menuOpenBtn"),
     menuCloseBtn: document.getElementById("menuCloseBtn"),
     menuOverlay: document.getElementById("menuOverlay"),
     sideMenuDrawer: document.getElementById("sideMenuDrawer"),
     drawerHomeBtn: document.getElementById("drawerHomeBtn"),
+    drawerAccountBtn: document.getElementById("drawerAccountBtn"),
+    drawerAccountText: document.getElementById("drawerAccountText"),
+    drawerOrdersBtn: document.getElementById("drawerOrdersBtn"),
     drawerCartBtn: document.getElementById("drawerCartBtn"),
     drawerCartCount: document.getElementById("drawerCartCount"),
     drawerCategories: document.getElementById("drawerCategories"),
@@ -67,27 +81,157 @@
     qvDesc: document.getElementById("qvDesc"),
     qvSpecs: document.getElementById("qvSpecs"),
     qvAddBtn: document.getElementById("qvAddBtn"),
+    qvWishBtn: document.getElementById("qvWishBtn"),
     qvWaBtn: document.getElementById("qvWaBtn"),
+    accountModal: document.getElementById("accountModal"),
+    accountCloseBtn: document.getElementById("accountCloseBtn"),
+    authView: document.getElementById("authView"),
+    dashboardView: document.getElementById("dashboardView"),
+    authTabLogin: document.getElementById("authTabLogin"),
+    authTabRegister: document.getElementById("authTabRegister"),
+    loginForm: document.getElementById("loginForm"),
+    registerForm: document.getElementById("registerForm"),
+    loginIdentifier: document.getElementById("loginIdentifier"),
+    loginPassword: document.getElementById("loginPassword"),
+    authError: document.getElementById("authError"),
+    switchToRegisterBtn: document.getElementById("switchToRegisterBtn"),
+    regName: document.getElementById("regName"),
+    regPhone: document.getElementById("regPhone"),
+    regZone: document.getElementById("regZone"),
+    regPassword: document.getElementById("regPassword"),
+    regAddress: document.getElementById("regAddress"),
+    regError: document.getElementById("regError"),
+    dashAvatar: document.getElementById("dashAvatar"),
+    dashUserName: document.getElementById("dashUserName"),
+    dashCustomerId: document.getElementById("dashCustomerId"),
+    copyCustomerIdBtn: document.getElementById("copyCustomerIdBtn"),
+    dashUserPhone: document.getElementById("dashUserPhone"),
+    logoutBtn: document.getElementById("logoutBtn"),
+    dashTotalOrders: document.getElementById("dashTotalOrders"),
+    dashTotalSpent: document.getElementById("dashTotalSpent"),
+    dashWishCount: document.getElementById("dashWishCount"),
+    dashPanelOrders: document.getElementById("dashPanelOrders"),
+    dashPanelWishlist: document.getElementById("dashPanelWishlist"),
+    dashPanelProfile: document.getElementById("dashPanelProfile"),
+    orderHistoryList: document.getElementById("orderHistoryList"),
+    orderHistoryEmpty: document.getElementById("orderHistoryEmpty"),
+    wishlistGrid: document.getElementById("wishlistGrid"),
+    wishlistEmpty: document.getElementById("wishlistEmpty"),
+    profileForm: document.getElementById("profileForm"),
+    profName: document.getElementById("profName"),
+    profPhone: document.getElementById("profPhone"),
+    profZone: document.getElementById("profZone"),
+    profIdReadonly: document.getElementById("profIdReadonly"),
+    profAddress: document.getElementById("profAddress"),
     toast: document.getElementById("toast"),
   };
 
   let toastTimer = null;
 
-  function loadCart() {
+  function loadJson(key, fallback) {
     try {
-      const raw = localStorage.getItem("origocare_cart_v1");
-      return raw ? JSON.parse(raw) : {};
+      const raw = localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : fallback;
     } catch {
-      return {};
+      return fallback;
     }
   }
 
-  function saveCart() {
+  function saveJson(key, value) {
     try {
-      localStorage.setItem("origocare_cart_v1", JSON.stringify(state.cart));
+      localStorage.setItem(key, JSON.stringify(value));
     } catch {
       // ignore storage errors
     }
+  }
+
+  function simpleHash(str) {
+    let h = 2166136261;
+    for (let i = 0; i < str.length; i++) {
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return "h_" + (h >>> 0).toString(16);
+  }
+
+  async function hashPassword(password, salt) {
+    const input = `${salt}:${password}`;
+    if (window.crypto && window.crypto.subtle && window.TextEncoder) {
+      try {
+        const data = new TextEncoder().encode(input);
+        const buf = await window.crypto.subtle.digest("SHA-256", data);
+        return Array.from(new Uint8Array(buf))
+          .map((b) => b.toString(16).padStart(2, "0"))
+          .join("");
+      } catch {
+        return simpleHash(input);
+      }
+    }
+    return simpleHash(input);
+  }
+
+  function getUsers() {
+    const list = loadJson(STORAGE_KEYS.USERS, []);
+    return Array.isArray(list) ? list : [];
+  }
+
+  function saveUsers(users) {
+    saveJson(STORAGE_KEYS.USERS, users);
+  }
+
+  function getCurrentUser() {
+    const sessionId = loadJson(STORAGE_KEYS.SESSION, null);
+    if (!sessionId) return null;
+    return getUsers().find((u) => u.customerId === sessionId) || null;
+  }
+
+  function setSession(customerId) {
+    saveJson(STORAGE_KEYS.SESSION, customerId);
+  }
+
+  function getOrdersMap() {
+    const m = loadJson(STORAGE_KEYS.ORDERS, {});
+    return m && typeof m === "object" ? m : {};
+  }
+
+  function getWishlistMap() {
+    const m = loadJson(STORAGE_KEYS.WISHLIST, {});
+    return m && typeof m === "object" ? m : {};
+  }
+
+  function getUserWishlistIds() {
+    const user = getCurrentUser();
+    const key = user ? user.customerId : "__guest__";
+    const map = getWishlistMap();
+    return Array.isArray(map[key]) ? map[key] : [];
+  }
+
+  function toggleWishlist(productId) {
+    const idNum = Number(productId);
+    const user = getCurrentUser();
+    const key = user ? user.customerId : "__guest__";
+    const map = getWishlistMap();
+    const current = Array.isArray(map[key]) ? map[key] : [];
+    const exists = current.includes(idNum);
+    map[key] = exists ? current.filter((x) => x !== idNum) : [...current, idNum];
+    saveJson(STORAGE_KEYS.WISHLIST, map);
+    renderProducts();
+    if (state.quickViewId && Number(state.quickViewId) === idNum) {
+      updateQuickViewWishBtn(idNum);
+    }
+    if (!els.accountModal.hidden && user) {
+      renderDashboard();
+    }
+    showToast(exists ? "পছন্দের তালিকা থেকে সরানো হয়েছে" : "পছন্দের তালিকায় সেভ করা হয়েছে");
+  }
+
+  function generateNextCustomerId(users) {
+    let maxNum = 1000;
+    for (const u of users) {
+      const m = /^OC-(\d+)$/i.exec(u.customerId || "");
+      if (m) maxNum = Math.max(maxNum, Number(m[1]));
+    }
+    return `OC-${maxNum + 1}`;
   }
 
   function formatBDT(amount) {
@@ -108,10 +252,12 @@
   }
 
   function buildSingleProductWaUrl(p) {
+    const user = getCurrentUser();
+    const idLine = user ? `\n• Customer ID: ${user.customerId}` : "";
     const msg =
       `Hello OrigoCare! I want to order (Full Cash on Delivery):\n` +
       `• Product: ${p.name}\n` +
-      `• Price: ${formatBDT(p.price)} BDT\n` +
+      `• Price: ${formatBDT(p.price)} BDT${idLine}\n` +
       `Please confirm availability (In-stock: 2-3 days / Restock: 4-5 days).`;
     return buildWhatsAppUrl(msg);
   }
@@ -123,7 +269,34 @@
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => {
       els.toast.hidden = true;
-    }, 3000);
+    }, 3200);
+  }
+
+  function updateAccountHeaderUI() {
+    const user = getCurrentUser();
+    if (user) {
+      const first = user.name.split(" ")[0] || user.name;
+      els.headerAccountLabel.textContent = `${first} · ${user.customerId}`;
+      els.accountOpenBtn.classList.add("signed-in");
+      if (els.drawerAccountText) {
+        els.drawerAccountText.textContent = `${user.name} (${user.customerId})`;
+      }
+      // Auto-fill COD checkout form when empty
+      if (els.codName && !els.codName.value.trim()) els.codName.value = user.name;
+      if (els.codPhone && !els.codPhone.value.trim()) els.codPhone.value = user.phone;
+      if (els.codAddress && !els.codAddress.value.trim()) els.codAddress.value = user.address;
+      if (user.zone === "outside" || user.zone === "dhaka") {
+        state.deliveryZone = user.zone;
+        const radio = document.querySelector(`input[name="deliveryZone"][value="${user.zone}"]`);
+        if (radio) radio.checked = true;
+      }
+    } else {
+      els.headerAccountLabel.textContent = "লগইন";
+      els.accountOpenBtn.classList.remove("signed-in");
+      if (els.drawerAccountText) {
+        els.drawerAccountText.textContent = "লগইন / অ্যাকাউন্ট (নিজের ID)";
+      }
+    }
   }
 
   function getCategoryCounts() {
@@ -200,6 +373,7 @@
 
   function renderProducts() {
     const list = getFilteredProducts();
+    const wishedIds = getUserWishlistIds();
     els.resultsSummary.textContent = `Showing ${list.length} of ${PRODUCTS.length} original products`;
     const hasFilter =
       state.category !== "All" ||
@@ -217,6 +391,7 @@
     els.grid.innerHTML = list
       .map((p, idx) => {
         const qty = state.cart[p.id] || 0;
+        const isWished = wishedIds.includes(Number(p.id));
         const loadingAttr = idx < 12 ? "eager" : "lazy";
         const waHref = buildSingleProductWaUrl(p);
         const actionHtml =
@@ -235,11 +410,12 @@
               <span class="card-tag">${escapeHtml(p.category)}</span>
               <span class="card-original-pill">100% Original</span>
               <button type="button" class="card-quickview-btn" data-qv-id="${p.id}" aria-label="Quick view ${escapeHtml(p.name)}" title="Quick View">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                   <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
                   <circle cx="12" cy="12" r="3"></circle>
                 </svg>
               </button>
+              <button type="button" class="card-wish-btn${isWished ? " wished" : ""}" data-wish-id="${p.id}" aria-label="Save ${escapeHtml(p.name)} to wishlist" title="পছন্দের তালিকায় রাখুন">${isWished ? "&#9829;" : "&#9825;"}</button>
             </div>
             <div class="card-body">
               <div class="card-meta">${escapeHtml(p.brand)}${p.volume ? " &middot; " + escapeHtml(p.volume) : ""}</div>
@@ -259,7 +435,7 @@
                 </div>
                 <div class="card-actions-group">
                   <a href="${escapeHtml(waHref)}" target="_blank" rel="noopener noreferrer" class="card-wa-btn" title="Order via WhatsApp (${WHATSAPP_DISPLAY})" aria-label="Order ${escapeHtml(p.name)} on WhatsApp">
-                    <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.08c-.24.68-1.42 1.3-1.95 1.38-.5.08-1.14.11-1.84-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.37-.14-.2-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.27-.29.58-.36.78-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.83 2.02.9 2.17.07.15.12.32.02.52-.1.2-.15.32-.29.49-.15.17-.3.38-.43.51-.14.14-.29.3-.13.59.17.29.75 1.24 1.61 2 1.1.98 2.03 1.29 2.32 1.43.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.15.27.1 1.7.8 1.99.95.29.14.48.22.55.34.08.12.08.7-.16 1.38z"/></svg>
+                    <svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.08c-.24.68-1.42 1.3-1.95 1.38-.5.08-1.14.11-1.84-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.37-.14-.2-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.27-.29.58-.36.78-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.83 2.02.9 2.17.07.15.12.32.02.52-.1.2-.15.32-.29.49-.15.17-.3.38-.43.51-.14.14-.29.3-.13.59.17.29.75 1.24 1.61 2 1.1.98 2.03 1.29 2.32 1.43.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.15.27.1 1.7.8 1.99.95.29.14.48.22.55.34.08.12.08.7-.16 1.38z"/></svg>
                   </a>
                   ${actionHtml}
                 </div>
@@ -348,9 +524,59 @@
     } else {
       state.cart[productId] = next;
     }
-    saveCart();
+    saveJson(STORAGE_KEYS.CART, state.cart);
     updateCartUI();
     renderProducts();
+  }
+
+  function recordOrderForUser(channel, customerDetails) {
+    const user = getCurrentUser();
+    const entries = getCartEntries();
+    if (entries.length === 0) return null;
+
+    const subtotal = entries.reduce((sum, e) => sum + e.product.price * e.qty, 0);
+    const delivery = getDeliveryCharge(subtotal);
+    const order = {
+      orderId: "ORD-" + Date.now().toString().slice(-6),
+      customerId: user ? user.customerId : "GUEST",
+      createdAt: new Date().toLocaleString("en-GB", {
+        day: "2-digit",
+        month: "short",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit",
+      }),
+      channel,
+      status: channel === "whatsapp" ? "Sent via WhatsApp" : "Confirmed (COD)",
+      zone: state.deliveryZone,
+      deliveryCharge: delivery,
+      subtotal,
+      total: subtotal + delivery,
+      customerName: customerDetails.name,
+      customerPhone: customerDetails.phone,
+      customerAddress: customerDetails.address,
+      items: entries.map(({ product, qty }) => ({
+        id: product.id,
+        name: product.name,
+        price: product.price,
+        qty,
+      })),
+    };
+
+    if (user) {
+      const map = getOrdersMap();
+      const prev = Array.isArray(map[user.customerId]) ? map[user.customerId] : [];
+      map[user.customerId] = [order, ...prev];
+      saveJson(STORAGE_KEYS.ORDERS, map);
+    }
+    return order;
+  }
+
+  function updateQuickViewWishBtn(productId) {
+    if (!els.qvWishBtn) return;
+    const isWished = getUserWishlistIds().includes(Number(productId));
+    els.qvWishBtn.classList.toggle("wished", isWished);
+    els.qvWishBtn.innerHTML = isWished ? "&#9829; Saved" : "&#9825; Save";
   }
 
   function openQuickView(productId) {
@@ -374,6 +600,7 @@
       els.qvDesc.textContent = p.description || "";
     }
     els.qvWaBtn.href = buildSingleProductWaUrl(p);
+    updateQuickViewWishBtn(p.id);
 
     const specs = [
       ["Authenticity", "100% Original Imported Product"],
@@ -397,9 +624,7 @@
   function closeQuickView() {
     els.quickViewModal.hidden = true;
     state.quickViewId = null;
-    if (els.cartDrawer.hidden && (!els.sideMenuDrawer || els.sideMenuDrawer.hidden)) {
-      document.body.style.overflow = "";
-    }
+    syncBodyScroll();
   }
 
   function openMenu() {
@@ -415,13 +640,14 @@
     els.menuOverlay.hidden = true;
     els.sideMenuDrawer.hidden = true;
     if (els.menuOpenBtn) els.menuOpenBtn.setAttribute("aria-expanded", "false");
-    if (els.quickViewModal.hidden && els.cartDrawer.hidden) {
-      document.body.style.overflow = "";
-    }
+    syncBodyScroll();
   }
 
   function openCart() {
     closeMenu();
+    closeAccountModal();
+    updateAccountHeaderUI();
+    updateCartUI();
     els.cartOverlay.hidden = false;
     els.cartDrawer.hidden = false;
     document.body.style.overflow = "hidden";
@@ -430,9 +656,165 @@
   function closeCart() {
     els.cartOverlay.hidden = true;
     els.cartDrawer.hidden = true;
-    if (els.quickViewModal.hidden && (!els.sideMenuDrawer || els.sideMenuDrawer.hidden)) {
-      document.body.style.overflow = "";
+    syncBodyScroll();
+  }
+
+  function syncBodyScroll() {
+    const anyOpen =
+      !els.quickViewModal.hidden ||
+      !els.cartDrawer.hidden ||
+      (els.sideMenuDrawer && !els.sideMenuDrawer.hidden) ||
+      (els.accountModal && !els.accountModal.hidden);
+    document.body.style.overflow = anyOpen ? "hidden" : "";
+  }
+
+  function switchAuthTab(mode) {
+    const isLogin = mode === "login";
+    els.authTabLogin.classList.toggle("active", isLogin);
+    els.authTabRegister.classList.toggle("active", !isLogin);
+    els.authTabLogin.setAttribute("aria-selected", String(isLogin));
+    els.authTabRegister.setAttribute("aria-selected", String(!isLogin));
+    els.loginForm.hidden = !isLogin;
+    els.registerForm.hidden = isLogin;
+    els.authError.hidden = true;
+    els.regError.hidden = true;
+  }
+
+  function switchDashTab(tabName) {
+    state.activeDashTab = tabName;
+    document.querySelectorAll(".dash-tab").forEach((btn) => {
+      btn.classList.toggle("active", btn.dataset.dashTab === tabName);
+    });
+    els.dashPanelOrders.hidden = tabName !== "orders";
+    els.dashPanelWishlist.hidden = tabName !== "wishlist";
+    els.dashPanelProfile.hidden = tabName !== "profile";
+  }
+
+  function renderDashboard() {
+    const user = getCurrentUser();
+    if (!user) {
+      els.authView.hidden = false;
+      els.dashboardView.hidden = true;
+      return;
     }
+    els.authView.hidden = true;
+    els.dashboardView.hidden = false;
+
+    const initials = user.name
+      .split(/\s+/)
+      .slice(0, 2)
+      .map((s) => s[0] || "")
+      .join("")
+      .toUpperCase() || "OC";
+    els.dashAvatar.textContent = initials;
+    els.dashUserName.textContent = user.name;
+    els.dashCustomerId.textContent = user.customerId;
+    els.dashUserPhone.textContent = user.phone;
+
+    const orders = getOrdersMap()[user.customerId] || [];
+    const wishedIds = getUserWishlistIds();
+    const totalSpent = orders.reduce((sum, o) => sum + (Number(o.total) || 0), 0);
+
+    els.dashTotalOrders.textContent = String(orders.length);
+    els.dashTotalSpent.textContent = formatBDT(totalSpent);
+    els.dashWishCount.textContent = String(wishedIds.length);
+
+    // Order history panel
+    if (orders.length === 0) {
+      els.orderHistoryList.innerHTML = "";
+      els.orderHistoryEmpty.hidden = false;
+    } else {
+      els.orderHistoryEmpty.hidden = true;
+      els.orderHistoryList.innerHTML = orders
+        .map((ord) => {
+          const isWa = ord.channel === "whatsapp";
+          const zoneText = ord.zone === "outside" ? "ঢাকার বাইরে" : "ঢাকার ভেতরে";
+          const waQuery =
+            `Hello OrigoCare! Order update request:\n` +
+            `Customer ID: ${user.customerId}\n` +
+            `Order ID: ${ord.orderId}\n` +
+            `Total: ${formatBDT(ord.total)}`;
+          return `
+            <div class="order-card">
+              <div class="order-card-head">
+                <div>
+                  <div class="order-id-text">${escapeHtml(ord.orderId)} &middot; ${escapeHtml(user.customerId)}</div>
+                  <div class="order-date-text">${escapeHtml(ord.createdAt)} &middot; ${escapeHtml(zoneText)}</div>
+                </div>
+                <span class="order-status-pill${isWa ? " wa" : ""}">${escapeHtml(ord.status)}</span>
+              </div>
+              <ul class="order-items-ul">
+                ${ord.items
+                  .map(
+                    (it) =>
+                      `<li>${escapeHtml(it.name)} &times; ${it.qty} (${formatBDT(it.price * it.qty)})</li>`
+                  )
+                  .join("")}
+              </ul>
+              <div class="order-card-foot">
+                <strong>মোট (ডেলিভারিসহ): ${formatBDT(ord.total)}</strong>
+                <div class="order-foot-actions">
+                  <button type="button" class="mini-btn" data-reorder-id="${escapeHtml(ord.orderId)}">আবার অর্ডার</button>
+                  <a href="${escapeHtml(buildWhatsAppUrl(waQuery))}" target="_blank" rel="noopener noreferrer" class="mini-btn wa">WhatsApp হেল্প</a>
+                </div>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    // Wishlist panel
+    const wishProducts = wishedIds
+      .map((id) => PRODUCTS.find((p) => Number(p.id) === Number(id)))
+      .filter(Boolean);
+    if (wishProducts.length === 0) {
+      els.wishlistGrid.innerHTML = "";
+      els.wishlistEmpty.hidden = false;
+    } else {
+      els.wishlistEmpty.hidden = true;
+      els.wishlistGrid.innerHTML = wishProducts
+        .map(
+          (p) => `
+          <div class="wish-card">
+            <img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.name)}" width="56" height="56" />
+            <div>
+              <p class="wish-card-title">${escapeHtml(p.name)}</p>
+              <span class="wish-card-price">${formatBDT(p.price)}</span>
+              <div class="wish-card-btns">
+                <button type="button" class="mini-btn" data-wish-add="${p.id}">+ কার্টে দিন</button>
+                <button type="button" class="cart-remove" data-wish-remove="${p.id}">সরান</button>
+              </div>
+            </div>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    // Profile panel
+    els.profName.value = user.name;
+    els.profPhone.value = user.phone;
+    els.profZone.value = user.zone || "dhaka";
+    els.profIdReadonly.value = user.customerId;
+    els.profAddress.value = user.address;
+    switchDashTab(state.activeDashTab);
+  }
+
+  function openAccountModal(preferredTab) {
+    closeMenu();
+    closeCart();
+    closeQuickView();
+    if (preferredTab) state.activeDashTab = preferredTab;
+    renderDashboard();
+    els.accountModal.hidden = false;
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeAccountModal() {
+    if (!els.accountModal) return;
+    els.accountModal.hidden = true;
+    syncBodyScroll();
   }
 
   function resetAllFilters() {
@@ -497,7 +879,11 @@
   });
 
   els.grid.addEventListener("click", (e) => {
-    if (e.target.closest(".card-wa-btn")) {
+    if (e.target.closest(".card-wa-btn")) return;
+    const wishBtn = e.target.closest("[data-wish-id]");
+    if (wishBtn) {
+      e.stopPropagation();
+      toggleWishlist(wishBtn.dataset.wishId);
       return;
     }
     const addBtn = e.target.closest("[data-add-id]");
@@ -530,7 +916,7 @@
     const remBtn = e.target.closest("[data-remove-id]");
     if (remBtn) {
       delete state.cart[remBtn.dataset.removeId];
-      saveCart();
+      saveJson(STORAGE_KEYS.CART, state.cart);
       updateCartUI();
       renderProducts();
     }
@@ -543,6 +929,12 @@
     showToast("Added to OrigoCare cart");
   });
 
+  if (els.qvWishBtn) {
+    els.qvWishBtn.addEventListener("click", () => {
+      if (state.quickViewId) toggleWishlist(state.quickViewId);
+    });
+  }
+
   els.qvCloseBtn.addEventListener("click", closeQuickView);
   els.quickViewModal.addEventListener("click", (e) => {
     if (e.target === els.quickViewModal) closeQuickView();
@@ -552,15 +944,10 @@
   els.cartCloseBtn.addEventListener("click", closeCart);
   els.cartOverlay.addEventListener("click", closeCart);
 
-  if (els.menuOpenBtn) {
-    els.menuOpenBtn.addEventListener("click", openMenu);
-  }
-  if (els.menuCloseBtn) {
-    els.menuCloseBtn.addEventListener("click", closeMenu);
-  }
-  if (els.menuOverlay) {
-    els.menuOverlay.addEventListener("click", closeMenu);
-  }
+  if (els.menuOpenBtn) els.menuOpenBtn.addEventListener("click", openMenu);
+  if (els.menuCloseBtn) els.menuCloseBtn.addEventListener("click", closeMenu);
+  if (els.menuOverlay) els.menuOverlay.addEventListener("click", closeMenu);
+
   if (els.drawerHomeBtn) {
     els.drawerHomeBtn.addEventListener("click", () => {
       resetAllFilters();
@@ -569,18 +956,203 @@
     });
   }
   if (els.brandHomeLink) {
-    els.brandHomeLink.addEventListener("click", () => {
-      resetAllFilters();
-    });
+    els.brandHomeLink.addEventListener("click", resetAllFilters);
   }
   if (els.navHomeLink) {
-    els.navHomeLink.addEventListener("click", () => {
-      resetAllFilters();
-    });
+    els.navHomeLink.addEventListener("click", resetAllFilters);
   }
   if (els.drawerCartBtn) {
     els.drawerCartBtn.addEventListener("click", openCart);
   }
+  if (els.accountOpenBtn) {
+    els.accountOpenBtn.addEventListener("click", () => openAccountModal("orders"));
+  }
+  if (els.drawerAccountBtn) {
+    els.drawerAccountBtn.addEventListener("click", () => openAccountModal("orders"));
+  }
+  if (els.drawerOrdersBtn) {
+    els.drawerOrdersBtn.addEventListener("click", () => openAccountModal("orders"));
+  }
+  if (els.accountCloseBtn) {
+    els.accountCloseBtn.addEventListener("click", closeAccountModal);
+  }
+  if (els.accountModal) {
+    els.accountModal.addEventListener("click", (e) => {
+      if (e.target === els.accountModal) closeAccountModal();
+    });
+  }
+
+  if (els.authTabLogin) {
+    els.authTabLogin.addEventListener("click", () => switchAuthTab("login"));
+  }
+  if (els.authTabRegister) {
+    els.authTabRegister.addEventListener("click", () => switchAuthTab("register"));
+  }
+  if (els.switchToRegisterBtn) {
+    els.switchToRegisterBtn.addEventListener("click", () => switchAuthTab("register"));
+  }
+
+  if (els.registerForm) {
+    els.registerForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      els.regError.hidden = true;
+      const name = els.regName.value.trim();
+      const phone = els.regPhone.value.trim();
+      const zone = els.regZone.value;
+      const password = els.regPassword.value;
+      const address = els.regAddress.value.trim();
+
+      if (phone.length < 10) {
+        els.regError.textContent = "সঠিক ১১ ডিজিটের মোবাইল নম্বর লিখুন।";
+        els.regError.hidden = false;
+        return;
+      }
+
+      const users = getUsers();
+      if (users.some((u) => u.phone === phone)) {
+        els.regError.textContent = "এই মোবাইল নম্বরে আগেই একটি অ্যাকাউন্ট আছে। অনুগ্রহ করে লগইন করুন।";
+        els.regError.hidden = false;
+        return;
+      }
+
+      const customerId = generateNextCustomerId(users);
+      const passHash = await hashPassword(password, customerId);
+      const newUser = {
+        customerId,
+        name,
+        phone,
+        zone,
+        address,
+        passHash,
+        createdAt: new Date().toISOString(),
+      };
+      users.push(newUser);
+      saveUsers(users);
+      setSession(customerId);
+      els.registerForm.reset();
+      updateAccountHeaderUI();
+      renderProducts();
+      renderDashboard();
+      showToast(`স্বাগতম ${name}! আপনার নিজস্ব ID: ${customerId}`);
+    });
+  }
+
+  if (els.loginForm) {
+    els.loginForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      els.authError.hidden = true;
+      const ident = els.loginIdentifier.value.trim();
+      const password = els.loginPassword.value;
+      const users = getUsers();
+      const user = users.find(
+        (u) => u.phone === ident || u.customerId.toLowerCase() === ident.toLowerCase()
+      );
+      if (!user) {
+        els.authError.textContent = "এই মোবাইল নম্বর বা Customer ID খুঁজে পাওয়া যায়নি।";
+        els.authError.hidden = false;
+        return;
+      }
+      const passHash = await hashPassword(password, user.customerId);
+      if (passHash !== user.passHash) {
+        els.authError.textContent = "পাসওয়ার্ডটি সঠিক নয়। আবার চেষ্টা করুন।";
+        els.authError.hidden = false;
+        return;
+      }
+      setSession(user.customerId);
+      els.loginForm.reset();
+      updateAccountHeaderUI();
+      renderProducts();
+      renderDashboard();
+      showToast(`স্বাগতম ${user.name} (${user.customerId})`);
+    });
+  }
+
+  if (els.logoutBtn) {
+    els.logoutBtn.addEventListener("click", () => {
+      setSession(null);
+      updateAccountHeaderUI();
+      renderProducts();
+      renderDashboard();
+      showToast("সফলভাবে লগআউট হয়েছেন।");
+    });
+  }
+
+  if (els.copyCustomerIdBtn) {
+    els.copyCustomerIdBtn.addEventListener("click", async () => {
+      const id = els.dashCustomerId.textContent;
+      try {
+        await navigator.clipboard.writeText(id);
+        showToast(`Customer ID কপি হয়েছে: ${id}`);
+      } catch {
+        showToast(`আপনার Customer ID: ${id}`);
+      }
+    });
+  }
+
+  document.querySelectorAll(".dash-tab").forEach((btn) => {
+    btn.addEventListener("click", () => switchDashTab(btn.dataset.dashTab));
+  });
+
+  if (els.profileForm) {
+    els.profileForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const user = getCurrentUser();
+      if (!user) return;
+      const users = getUsers().map((u) => {
+        if (u.customerId !== user.customerId) return u;
+        return {
+          ...u,
+          name: els.profName.value.trim(),
+          phone: els.profPhone.value.trim(),
+          zone: els.profZone.value,
+          address: els.profAddress.value.trim(),
+        };
+      });
+      saveUsers(users);
+      els.codName.value = els.profName.value.trim();
+      els.codPhone.value = els.profPhone.value.trim();
+      els.codAddress.value = els.profAddress.value.trim();
+      updateAccountHeaderUI();
+      renderDashboard();
+      showToast("প্রোফাইল ও ঠিকানা আপডেট হয়েছে।");
+    });
+  }
+
+  if (els.orderHistoryList) {
+    els.orderHistoryList.addEventListener("click", (e) => {
+      const reorderBtn = e.target.closest("[data-reorder-id]");
+      if (!reorderBtn) return;
+      const user = getCurrentUser();
+      if (!user) return;
+      const orders = getOrdersMap()[user.customerId] || [];
+      const order = orders.find((o) => o.orderId === reorderBtn.dataset.reorderId);
+      if (!order) return;
+      for (const it of order.items) {
+        state.cart[it.id] = (state.cart[it.id] || 0) + it.qty;
+      }
+      saveJson(STORAGE_KEYS.CART, state.cart);
+      updateCartUI();
+      renderProducts();
+      openCart();
+      showToast(`${order.orderId} এর প্রোডাক্টগুলো কার্টে যোগ হয়েছে।`);
+    });
+  }
+
+  if (els.wishlistGrid) {
+    els.wishlistGrid.addEventListener("click", (e) => {
+      const addBtn = e.target.closest("[data-wish-add]");
+      if (addBtn) {
+        changeCartQty(addBtn.dataset.wishAdd, 1);
+        showToast("কার্টে যোগ করা হয়েছে।");
+        return;
+      }
+      const remBtn = e.target.closest("[data-wish-remove]");
+      if (remBtn) {
+        toggleWishlist(remBtn.dataset.wishRemove);
+      }
+    });
+  }
+
   if (els.drawerCategories) {
     els.drawerCategories.addEventListener("click", (e) => {
       const btn = e.target.closest("[data-drawer-cat]");
@@ -593,6 +1165,7 @@
       if (catalogEl) catalogEl.scrollIntoView({ behavior: "smooth" });
     });
   }
+
   document.querySelectorAll("[data-drawer-link]").forEach((link) => {
     link.addEventListener("click", closeMenu);
   });
@@ -604,15 +1177,19 @@
     const phone = els.codPhone.value.trim();
     const address = els.codAddress.value.trim();
     if (!name || !phone || !address) {
-      showToast("Please enter Name, Mobile & Address (or click Send via WhatsApp).");
+      showToast("অনুগ্রহ করে নাম, মোবাইল নম্বর ও ঠিকানা দিন (অথবা WhatsApp দিয়ে অর্ডার করুন)।");
       return;
     }
+    const order = recordOrderForUser("cod", { name, phone, address });
     state.cart = {};
-    saveCart();
+    saveJson(STORAGE_KEYS.CART, state.cart);
     updateCartUI();
     renderProducts();
     closeCart();
-    showToast(`COD Order confirmed for ${name}! Delivery: 2-3 days (stock) / 4-5 days (restock).`);
+    const extra = order && order.customerId !== "GUEST"
+      ? ` অর্ডার ${order.orderId} আপনার অ্যাকাউন্ট (${order.customerId})-এ সেভ হয়েছে।`
+      : "";
+    showToast(`ক্যাশ অন ডেলিভারি অর্ডার কনফার্ম হয়েছে!${extra}`);
   });
 
   els.waCheckoutBtn.addEventListener("click", () => {
@@ -625,9 +1202,14 @@
       ({ product, qty }, idx) =>
         `${idx + 1}. ${product.name} (${qty} x ${formatBDT(product.price)}) = ${formatBDT(product.price * qty)}`
     );
-    const name = els.codName.value.trim() || "Not provided";
-    const phone = els.codPhone.value.trim() || "Not provided";
-    const address = els.codAddress.value.trim() || "Not provided";
+    const user = getCurrentUser();
+    const name = els.codName.value.trim() || (user ? user.name : "Not provided");
+    const phone = els.codPhone.value.trim() || (user ? user.phone : "Not provided");
+    const address = els.codAddress.value.trim() || (user ? user.address : "Not provided");
+
+    const order = recordOrderForUser("whatsapp", { name, phone, address });
+    const idLine = user ? `Customer ID: ${user.customerId}\n` : "";
+    const ordLine = order ? `Order Ref: ${order.orderId}\n` : "";
 
     const msg =
       `Hello OrigoCare! New Full Cash on Delivery Order:\n\n` +
@@ -635,7 +1217,7 @@
       `\n\nSubtotal: ${formatBDT(subtotal)}\n` +
       `Delivery (${zoneLabel}): ${formatBDT(delivery)}\n` +
       `Total Payable (COD): ${formatBDT(subtotal + delivery)}\n\n` +
-      `Customer: ${name}\nPhone: ${phone}\nAddress: ${address}`;
+      `${idLine}${ordLine}Customer: ${name}\nPhone: ${phone}\nAddress: ${address}`;
 
     window.open(buildWhatsAppUrl(msg), "_blank", "noopener,noreferrer");
   });
@@ -645,6 +1227,7 @@
       if (!els.quickViewModal.hidden) closeQuickView();
       if (!els.cartDrawer.hidden) closeCart();
       if (els.sideMenuDrawer && !els.sideMenuDrawer.hidden) closeMenu();
+      if (els.accountModal && !els.accountModal.hidden) closeAccountModal();
     }
   });
 
@@ -652,6 +1235,7 @@
   if (els.heroTotalCount) {
     els.heroTotalCount.textContent = String(PRODUCTS.length);
   }
+  updateAccountHeaderUI();
   renderCategoryChips();
   renderProducts();
   updateCartUI();
