@@ -1,0 +1,16 @@
+# Dependencies & environment
+node_modules/
+.env
+.env.*
+
+# OS & temporary files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+*.tmp
+*.swp
+
+# Local scratch notes
+new webpage.txt
+old webpage.txt

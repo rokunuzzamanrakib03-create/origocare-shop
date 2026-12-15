@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 48" fill="none">
+  <defs>
+    <linearGradient id="ocGradL" x1="0" y1="0" x2="44" y2="44" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2C4F96"/>
+      <stop offset="100%" stop-color="#182D59"/>
+    </linearGradient>
+    <linearGradient id="ocLeafL" x1="14" y1="10" x2="32" y2="34" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F7B293"/>
+      <stop offset="100%" stop-color="#D9653B"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="44" height="44" rx="13" fill="url(#ocGradL)" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
+  <circle cx="24" cy="24" r="12.5" stroke="#FAF8F5" stroke-width="2.6" opacity="0.95"/>
+  <path d="M24 14.5C28.5 17.5 30.2 22.8 27.6 27.6C25.8 30.8 22.2 31.8 20.2 29.8C18.2 27.8 19.2 22.5 24 14.5Z" fill="url(#ocLeafL)"/>
+  <circle cx="24" cy="24" r="2.2" fill="#FAF8F5"/>
+  <text x="58" y="31" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="25" font-weight="700" letter-spacing="-0.5" fill="#F9FAFB">Origo<tspan fill="#9DBBFF">Care</tspan></text>
+</svg>

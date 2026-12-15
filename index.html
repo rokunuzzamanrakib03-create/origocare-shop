@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OrigoCare — 100% Original Skincare, Personal Care &amp; Lifestyle | Cash on Delivery</title>
+  <meta name="description" content="Shop 100% original imported skincare, hair care, baby care, perfumes &amp; lifestyle essentials at OrigoCare. Full Cash on Delivery across Bangladesh — 2–3 days in-stock, 4–5 days on restock. WhatsApp: 01612503009." />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top Announcement & Trust Utility Bar -->
+  <div class="top-strip">
+    <div class="container top-strip-inner">
+      <div class="top-strip-left">
+        <span class="strip-badge">১০০% অরিজিনাল</span>
+        <span>সারা বাংলাদেশে সম্পূর্ণ ক্যাশ অন ডেলিভারি &middot; স্টকে <strong>২&ndash;৩ দিন</strong> &middot; রিস্টকে <strong>৪&ndash;৫ দিন</strong></span>
+      </div>
+      <a href="https://wa.me/8801612503009?text=Hello%20OrigoCare%2C%20I%20would%20like%20to%20place%20an%20order." target="_blank" rel="noopener noreferrer" class="top-wa-link">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.08c-.24.68-1.42 1.3-1.95 1.38-.5.08-1.14.11-1.84-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.37-.14-.2-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.27-.29.58-.36.78-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.83 2.02.9 2.17.07.15.12.32.02.52-.1.2-.15.32-.29.49-.15.17-.3.38-.43.51-.14.14-.29.3-.13.59.17.29.75 1.24 1.61 2 1.1.98 2.03 1.29 2.32 1.43.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.15.27.1 1.7.8 1.99.95.29.14.48.22.55.34.08.12.08.7-.16 1.38z"/></svg>
+        <span>WhatsApp অর্ডার: <strong>01612503009</strong></span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Sticky Navigation Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#top" class="brand-link" aria-label="OrigoCare Home">
+        <img src="assets/origocare-logo.svg" alt="OrigoCare" class="brand-logo" width="180" height="40" />
+      </a>
+
+      <nav class="header-nav" aria-label="Primary navigation">
+        <a href="#catalog">Shop All</a>
+        <a href="#delivery-policy">Delivery &amp; COD</a>
+        <a href="#authenticity">100% Original</a>
+      </nav>
+
+      <div class="search-wrap" role="search">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.35-4.35"></path>
+        </svg>
+        <input
+          type="search"
+          id="searchInput"
+          class="search-input"
+          placeholder="খুঁজুন Nivea, Vaseline, Dove, পারফিউম, বেবি কেয়ার..."
+          aria-label="Search products"
+          autocomplete="off"
+        />
+        <button type="button" id="clearSearchBtn" class="clear-search-btn" aria-label="Clear search" hidden>&times;</button>
+      </div>
+
+      <div class="header-actions">
+        <a href="https://wa.me/8801612503009" target="_blank" rel="noopener noreferrer" class="wa-header-btn" aria-label="Chat on WhatsApp 01612503009">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="17" height="17" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.08c-.24.68-1.42 1.3-1.95 1.38-.5.08-1.14.11-1.84-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.37-.14-.2-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.27-.29.58-.36.78-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.83 2.02.9 2.17.07.15.12.32.02.52-.1.2-.15.32-.29.49-.15.17-.3.38-.43.51-.14.14-.29.3-.13.59.17.29.75 1.24 1.61 2 1.1.98 2.03 1.29 2.32 1.43.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.15.27.1 1.7.8 1.99.95.29.14.48.22.55.34.08.12.08.7-.16 1.38z"/></svg>
+          <span class="wa-num-label">01612503009</span>
+        </a>
+        <button type="button" id="cartOpenBtn" class="cart-btn" aria-label="Open shopping cart">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path>
+            <path d="M3 6h18"></path>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span class="cart-btn-label">Cart</span>
+          <span class="cart-count-pill" id="headerCartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Showcase Section -->
+    <section class="hero-section">
+      <div class="container">
+        <div class="hero-card">
+          <div class="hero-copy">
+            <div class="hero-eyebrow">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              <span>ORIGO CARE &middot; বাংলাদেশের বিশ্বস্ত কেয়ার শপ</span>
+            </div>
+            <h1 class="hero-title">100% Original Care, Delivered Cash on Delivery.</h1>
+            <p class="hero-subtitle">
+              বাংলাদেশের যেকোনো প্রান্তে <strong id="heroTotalCount">64</strong>-টি ১০০% অরিজিনাল স্কিনকেয়ার, হেয়ার কেয়ার, বেবি কেয়ার ও পারফিউম এখন বিশেষ ডিসকাউন্টে। কোনো অগ্রিম টাকা ছাড়াই <strong>সম্পূর্ণ ক্যাশ অন ডেলিভারিতে</strong> অর্ডার করুন।
+            </p>
+
+            <div class="hero-cta-row">
+              <a href="#catalog" class="btn-primary btn-lg hero-btn-primary">
+                <span>Browse All 64 Products</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </a>
+              <a href="https://wa.me/8801612503009?text=Hello%20OrigoCare%2C%20I%20want%20to%20order%20from%20your%20Flash%20Sale%20collection." target="_blank" rel="noopener noreferrer" class="btn-wa btn-lg">
+                <svg viewBox="0 0 24 24" fill="currentColor" width="19" height="19" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.08c-.24.68-1.42 1.3-1.95 1.38-.5.08-1.14.11-1.84-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.37-.14-.2-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.27-.29.58-.36.78-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.83 2.02.9 2.17.07.15.12.32.02.52-.1.2-.15.32-.29.49-.15.17-.3.38-.43.51-.14.14-.29.3-.13.59.17.29.75 1.24 1.61 2 1.1.98 2.03 1.29 2.32 1.43.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.15.27.1 1.7.8 1.99.95.29.14.48.22.55.34.08.12.08.7-.16 1.38z"/></svg>
+                <span>WhatsApp অর্ডার &middot; 01612503009</span>
+              </a>
+            </div>
+
+            <div class="hero-quick-facts">
+              <div class="fact-item">
+                <span class="fact-dot"></span>
+                <span>স্টকে থাকলে <strong>২&ndash;৩ দিনে</strong> ডেলিভারি</span>
+              </div>
+              <div class="fact-item">
+                <span class="fact-dot amber"></span>
+                <span>রিস্টক / স্টক আউট হলে <strong>৪&ndash;৫ দিনে</strong> ডেলিভারি</span>
+              </div>
+              <div class="fact-item">
+                <span class="fact-dot"></span>
+                <span><strong>১০০% অরিজিনাল</strong> ইম্পোর্টেড প্রোডাক্ট</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-showcase" aria-hidden="true">
+            <div class="showcase-grid">
+              <div class="showcase-tile featured">
+                <img src="assets/products/001-nivea-cocoa-nourish-moisturizer-body-lotion-coco.webp" alt="" width="900" height="900" />
+                <span class="showcase-price">&#2547;1,125 <s>&#2547;1,410</s></span>
+              </div>
+              <div class="showcase-tile">
+                <img src="assets/products/126-beardo-godfather-edp.webp" alt="" width="900" height="900" />
+                <span class="showcase-price">&#2547;1,063 <s>&#2547;1,330</s></span>
+              </div>
+              <div class="showcase-tile">
+                <img src="assets/products/125-dove-serum-bar-collection.webp" alt="" width="900" height="900" />
+                <span class="showcase-price">&#2547;1,125 <s>&#2547;1,410</s></span>
+              </div>
+              <div class="showcase-tile">
+                <img src="assets/products/051-tresemme-keratin-smooth-shampoo-340ml-indian-pri.webp" alt="" width="900" height="900" />
+                <span class="showcase-price">&#2547;813 <s>&#2547;1,020</s></span>
+              </div>
+            </div>
+            <div class="hero-float-badge">
+              <strong>সম্পূর্ণ ক্যাশ অন ডেলিভারি</strong>
+              <span>পার্সেল হাতে পেয়ে মূল্য পরিশোধ করুন</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trust & Policy Strip -->
+    <section class="trust-section" id="authenticity" aria-label="OrigoCare guarantees">
+      <div class="container">
+        <div class="trust-grid">
+          <div class="trust-card">
+            <div class="trust-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+            </div>
+            <div>
+              <h2>100% Original Products</h2>
+              <p>শতভাগ আসল ও ইনটেক ইম্পোর্টেড প্রোডাক্টের গ্যারান্টি।</p>
+            </div>
+          </div>
+
+          <div class="trust-card">
+            <div class="trust-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg>
+            </div>
+            <div>
+              <h2>সম্পূর্ণ ক্যাশ অন ডেলিভারি</h2>
+              <p>কোনো অগ্রিম টাকা ছাড়াই সারা বাংলাদেশে ক্যাশ অন ডেলিভারি।</p>
+            </div>
+          </div>
+
+          <div class="trust-card">
+            <div class="trust-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+            </div>
+            <div>
+              <h2>২&ndash;৩ দিন / ৪&ndash;৫ দিনে ডেলিভারি</h2>
+              <p>স্টকে থাকলে <strong>২&ndash;৩ দিন</strong>, রিস্টক/স্টক আউট হলে <strong>৪&ndash;৫ দিন</strong>।</p>
+            </div>
+          </div>
+
+          <div class="trust-card highlight">
+            <div class="trust-icon wa">
+              <svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.08c-.24.68-1.42 1.3-1.95 1.38-.5.08-1.14.11-1.84-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.37-.14-.2-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.27-.29.58-.36.78-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.83 2.02.9 2.17.07.15.12.32.02.52-.1.2-.15.32-.29.49-.15.17-.3.38-.43.51-.14.14-.29.3-.13.59.17.29.75 1.24 1.61 2 1.1.98 2.03 1.29 2.32 1.43.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.15.27.1 1.7.8 1.99.95.29.14.48.22.55.34.08.12.08.7-.16 1.38z"/></svg>
+            </div>
+            <div>
+              <h2>সরাসরি WhatsApp হটলাইন</h2>
+              <p>অর্ডার ও তথ্যের জন্য মেসেজ করুন <a href="https://wa.me/8801612503009" target="_blank" rel="noopener noreferrer"><strong>01612503009</strong></a></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Controls & Category Filters -->
+    <section class="catalog-controls" id="catalog" aria-label="Product filters and sorting">
+      <div class="container">
+        <div class="section-heading-row">
+          <div>
+            <span class="section-kicker">FLASH SALE &middot; ফ্ল্যাশ সেল কালেকশন</span>
+            <h2 class="section-title">Explore All 64 Essentials &mdash; সেরা দামে অরিজিনাল পণ্য</h2>
+          </div>
+          <div class="sort-group">
+            <label for="sortSelect" class="sort-label">Sort by</label>
+            <select id="sortSelect" class="sort-select">
+              <option value="featured">Featured Order</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="name-asc">Name: A to Z</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="controls-top">
+          <div class="category-chips" id="categoryChips" role="tablist" aria-label="Product categories">
+            <!-- Populated by app.js -->
+          </div>
+        </div>
+
+        <div class="results-bar">
+          <p id="resultsSummary" class="results-summary">Showing 64 of 64 products</p>
+          <button type="button" id="resetFiltersBtn" class="reset-filters-btn" hidden>Reset filters</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Product Grid -->
+    <section class="catalog-section" aria-label="Flash sale product catalog">
+      <div class="container">
+        <div id="productGrid" class="product-grid">
+          <!-- Populated by app.js -->
+        </div>
+        <div id="emptyState" class="empty-state" hidden>
+          <div class="empty-icon" aria-hidden="true">&#128269;</div>
+          <h2>No matching products found</h2>
+          <p>Try clearing your search term or switching back to all categories.</p>
+          <button type="button" id="emptyResetBtn" class="btn-primary">Show All 64 Products</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Delivery & WhatsApp Promise Banner -->
+    <section class="promise-section" id="delivery-policy" aria-label="Delivery and Cash on Delivery policy">
+      <div class="container">
+        <div class="promise-card">
+          <div class="promise-copy">
+            <span class="section-kicker">ORIGO CARE প্রতিশ্রুতি</span>
+            <h2>সহজ ডেলিভারি ও সম্পূর্ণ ক্যাশ অন ডেলিভারি</h2>
+            <p>
+              বাংলাদেশের যেকোনো জেলায় নিশ্চিন্তে অর্ডার করুন। আমাদের প্রতিটি প্রোডাক্ট <strong>১০০% অরিজিনাল</strong> &mdash; ঢাকায় ডেলিভারি চার্জ <strong>&#2547;120</strong> এবং ঢাকার বাইরে <strong>&#2547;150</strong>।
+            </p>
+            <div class="promise-timeline">
+              <div class="timeline-box">
+                <span class="timeline-badge fast">In Stock &middot; স্টকে আছে</span>
+                <strong>২&ndash;৩ দিনে ডেলিভারি</strong>
+                <p>রেডি স্টকে থাকা পণ্যগুলো দ্রুত ডিসপ্যাচ করে ২&ndash;৩ কর্মদিবসের মধ্যে পৌঁছে দেওয়া হয়।</p>
+              </div>
+              <div class="timeline-box">
+                <span class="timeline-badge restock">Restock &middot; স্টক আউট হলে</span>
+                <strong>৪&ndash;৫ দিনে ডেলিভারি</strong>
+                <p>স্টক শেষ হয়ে গেলে নতুন অরিজিনাল স্টক সংগ্রহ করে ৪&ndash;৫ কর্মদিবসে ডেলিভারি করা হয়।</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="promise-cta-panel">
+            <span class="wa-pill-label">সহজেই অর্ডার করুন</span>
+            <h3>হোয়াটসঅ্যাপে সরাসরি অর্ডার</h3>
+            <p>প্রোডাক্টের নাম বা ছবি পাঠিয়ে খুব সহজেই ক্যাশ অন ডেলিভারিতে অর্ডার করুন।</p>
+            <div class="wa-number-display">01612503009</div>
+            <a href="https://wa.me/8801612503009?text=Hello%20OrigoCare%2C%20I%20want%20to%20check%20stock%20and%20order%20via%20Cash%20on%20Delivery." target="_blank" rel="noopener noreferrer" class="btn-wa btn-lg btn-block">
+              <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.08c-.24.68-1.42 1.3-1.95 1.38-.5.08-1.14.11-1.84-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.37-.14-.2-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.27-.29.58-.36.78-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.83 2.02.9 2.17.07.15.12.32.02.52-.1.2-.15.32-.29.49-.15.17-.3.38-.43.51-.14.14-.29.3-.13.59.17.29.75 1.24 1.61 2 1.1.98 2.03 1.29 2.32 1.43.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.15.27.1 1.7.8 1.99.95.29.14.48.22.55.34.08.12.08.7-.16 1.38z"/></svg>
+              <span>WhatsApp-এ মেসেজ দিন &middot; 01612503009</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Dark Emerald Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="assets/origocare-logo-light.svg" alt="OrigoCare" class="footer-logo" width="168" height="38" />
+        <p class="footer-tagline">বাংলাদেশের বিশ্বস্ত অনলাইন স্টোর &mdash; ১০০% অরিজিনাল স্কিনকেয়ার, হেয়ার কেয়ার, বেবি কেয়ার ও পারফিউম এখন সম্পূর্ণ ক্যাশ অন ডেলিভারিতে।</p>
+        <a href="https://wa.me/8801612503009" target="_blank" rel="noopener noreferrer" class="footer-wa-pill">
+          WhatsApp অর্ডার ও হেল্প: <strong>01612503009</strong>
+        </a>
+      </div>
+
+      <div class="footer-columns">
+        <div>
+          <h3>Popular Categories</h3>
+          <ul id="footerCategories" class="footer-links"></ul>
+        </div>
+        <div>
+          <h3>Order &amp; Delivery Policy</h3>
+          <ul class="footer-links">
+            <li><span>100% Original &amp; Authentic Products</span></li>
+            <li><span>Full Cash on Delivery (No Advance)</span></li>
+            <li><span>Delivery: Inside Dhaka &#2547;120 &middot; Outside &#2547;150</span></li>
+            <li><span>In Stock Delivery: 2&ndash;3 Days</span></li>
+            <li><span>Out of Stock / Restock: 4&ndash;5 Days</span></li>
+            <li><a href="https://wa.me/8801612503009" target="_blank" rel="noopener noreferrer">WhatsApp: 01612503009</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; 2026 OrigoCare. All rights reserved.</p>
+      <p>64 Original Flash Sale Products &middot; Full Cash on Delivery &middot; WhatsApp: 01612503009</p>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Order Button -->
+  <a href="https://wa.me/8801612503009?text=Hello%20OrigoCare%2C%20I%20would%20like%20to%20order%20from%20your%20store." target="_blank" rel="noopener noreferrer" class="floating-wa" aria-label="Order on WhatsApp 01612503009">
+    <svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.08c-.24.68-1.42 1.3-1.95 1.38-.5.08-1.14.11-1.84-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.37-.14-.2-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.27-.29.58-.36.78-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.83 2.02.9 2.17.07.15.12.32.02.52-.1.2-.15.32-.29.49-.15.17-.3.38-.43.51-.14.14-.29.3-.13.59.17.29.75 1.24 1.61 2 1.1.98 2.03 1.29 2.32 1.43.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.15.27.1 1.7.8 1.99.95.29.14.48.22.55.34.08.12.08.7-.16 1.38z"/></svg>
+    <span class="floating-wa-text">
+      <small>WhatsApp অর্ডার</small>
+      <strong>01612503009</strong>
+    </span>
+  </a>
+
+  <!-- Quick View Modal -->
+  <div id="quickViewModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="qvTitle" hidden>
+    <div class="modal-card">
+      <button type="button" id="qvCloseBtn" class="modal-close" aria-label="Close product details">&times;</button>
+      <div class="qv-layout">
+        <div class="qv-media">
+          <img id="qvImage" src="" alt="" width="900" height="900" />
+        </div>
+        <div class="qv-body">
+          <div class="qv-eyebrow">
+            <span id="qvCategory" class="badge-soft"></span>
+            <span id="qvBrand" class="qv-brand"></span>
+            <span class="badge-original">100% Original</span>
+          </div>
+          <h2 id="qvTitle" class="qv-title"></h2>
+          <div class="qv-price-row">
+            <span id="qvPrice" class="qv-price"></span>
+            <span id="qvComparePrice" class="qv-compare"></span>
+            <span id="qvDiscountBadge" class="qv-discount-badge"></span>
+            <span class="qv-tax-note">Full Cash on Delivery</span>
+          </div>
+          <dl class="qv-specs" id="qvSpecs"></dl>
+          <div class="qv-actions">
+            <button type="button" id="qvAddBtn" class="btn-primary btn-lg">Add to Cart</button>
+            <a id="qvWaBtn" href="https://wa.me/8801612503009" target="_blank" rel="noopener noreferrer" class="btn-wa btn-lg">Order on WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide-Over Cart & Full COD Checkout Drawer -->
+  <div id="cartOverlay" class="drawer-backdrop" hidden></div>
+  <aside id="cartDrawer" class="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle" hidden>
+    <div class="cart-header">
+      <div>
+        <h2 id="cartTitle">আপনার OrigoCare কার্ট</h2>
+        <span class="cart-subtitle">সম্পূর্ণ ক্যাশ অন ডেলিভারি &middot; ১০০% অরিজিনাল</span>
+      </div>
+      <button type="button" id="cartCloseBtn" class="modal-close static" aria-label="Close cart">&times;</button>
+    </div>
+
+    <div id="cartItems" class="cart-items"></div>
+
+    <div id="cartEmpty" class="cart-empty" hidden>
+      <p>Your cart is empty.</p>
+      <span>Browse our 64 original flash-sale essentials or order directly on WhatsApp: <strong>01612503009</strong>.</span>
+    </div>
+
+    <div id="cartFooter" class="cart-footer" hidden>
+      <div class="delivery-zone-box">
+        <span class="zone-title">Delivery Area (Full Cash on Delivery)</span>
+        <div class="zone-options">
+          <label class="zone-opt">
+            <input type="radio" name="deliveryZone" value="dhaka" checked />
+            <span>ঢাকার ভেতরে (&#2547;120)</span>
+          </label>
+          <label class="zone-opt">
+            <input type="radio" name="deliveryZone" value="outside" />
+            <span>ঢাকার বাইরে (&#2547;150)</span>
+          </label>
+        </div>
+        <p class="delivery-eta-note">ডেলিভারি সময়: <strong>২&ndash;৩ দিন</strong> (স্টকে থাকলে) &middot; <strong>৪&ndash;৫ দিন</strong> (রিস্টক হলে)</p>
+      </div>
+
+      <div class="cod-fields">
+        <input type="text" id="codName" class="cod-input" placeholder="Your Full Name (optional for WhatsApp)" aria-label="Customer Full Name" />
+        <input type="tel" id="codPhone" class="cod-input" placeholder="Mobile Number (e.g. 01XXXXXXXXX)" aria-label="Customer Mobile Number" />
+        <input type="text" id="codAddress" class="cod-input" placeholder="Full Delivery Address (Area, Thana, District)" aria-label="Delivery Address" />
+      </div>
+
+      <div class="cart-totals">
+        <div class="cart-row">
+          <span>Products Subtotal</span>
+          <strong id="cartSubtotal">&#2547;0</strong>
+        </div>
+        <div class="cart-row savings">
+          <span>Flash Sale Discount Savings</span>
+          <strong id="cartSavings">-&#2547;0</strong>
+        </div>
+        <div class="cart-row muted">
+          <span>COD Delivery Charge</span>
+          <span id="cartDelivery">&#2547;120</span>
+        </div>
+        <div class="cart-row total">
+          <span>Payable on Delivery (COD)</span>
+          <strong id="cartTotal">&#2547;0</strong>
+        </div>
+      </div>
+
+      <div class="cart-cta-stack">
+        <button type="button" id="checkoutBtn" class="btn-primary btn-block">Confirm Cash on Delivery Order</button>
+        <button type="button" id="waCheckoutBtn" class="btn-wa btn-block">Send Order via WhatsApp (01612503009)</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="data/products.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

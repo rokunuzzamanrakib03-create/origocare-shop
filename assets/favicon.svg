@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+  <defs>
+    <linearGradient id="ocGrad" x1="0" y1="0" x2="44" y2="44" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#254482"/>
+      <stop offset="100%" stop-color="#112144"/>
+    </linearGradient>
+    <linearGradient id="ocLeaf" x1="14" y1="10" x2="32" y2="34" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F7B293"/>
+      <stop offset="100%" stop-color="#D9653B"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="44" height="44" rx="13" fill="url(#ocGrad)"/>
+  <circle cx="24" cy="24" r="12.5" stroke="#FAF8F5" stroke-width="2.8"/>
+  <path d="M24 14.5C28.5 17.5 30.2 22.8 27.6 27.6C25.8 30.8 22.2 31.8 20.2 29.8C18.2 27.8 19.2 22.5 24 14.5Z" fill="url(#ocLeaf)"/>
+  <circle cx="24" cy="24" r="2.2" fill="#FAF8F5"/>
+</svg>
